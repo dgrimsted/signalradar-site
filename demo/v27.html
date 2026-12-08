@@ -1018,8 +1018,12 @@
   .tagRow{
     display:flex;
     align-items:flex-start;
+    justify-content:space-between;
+    gap:6px;
     margin-left:6px;
   }
+  /* cards no longer show a percentage: arrow sits beside the title */
+  .tagRow .dirArrow{ flex:0 0 auto; align-self:flex-start; height:auto; margin:1px 4px 0 0; font-size:13px; }
   .tag{
     font-size:11px;
     font-weight:950;
@@ -1069,7 +1073,7 @@
     color:#222;
     line-height:1.25;
     display:-webkit-box;
-    -webkit-line-clamp:4;
+    -webkit-line-clamp:6;
     -webkit-box-orient:vertical;
     overflow:hidden;
     cursor:default;
@@ -3646,9 +3650,6 @@ function renderDrivers(drivers){
       card.innerHTML = `
         <div class="tagRow">
           <div class="tag">${d.driver_category||''}</div>
-        </div>
-        <div class="pctRow">
-          <div class="pct" style="color:${pctColor};">${pctText}</div>
           <div class="dirArrow" style="color:${isUp ? '#2D6B37' : (isDown ? '#B32117' : '#666')};">${arrow}</div>
         </div>
         <div class="desc" title="${(d.driver_details||'').replace(/^Importance\s+\d+[\.\s]+/i,'').trim()}">${cleanDesc}</div>`;
