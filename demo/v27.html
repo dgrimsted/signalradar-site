@@ -3088,8 +3088,8 @@ function renderWisdomHtml(raw) {
       if (summary.length) structuredOut += '<div class="wSectionSummary">'+summary.join(' ')+'</div>';
       structuredOut += '</div>';
 
-    } else if (hdr === 'NEWS' || hdr === 'BREAKING NEWS' || hdr === 'LATEST NEWS') {
-      structuredOut += '<div class="wSection"><div class="wSectionHdr">' + hdr + '</div>';
+    } else if (hdr === 'NEWS' || hdr === 'BREAKING NEWS' || hdr === 'LATEST NEWS' || hdr === 'LATE BREAKING NEWS') {
+      structuredOut += '<div class="wSection"><div class="wSectionHdr">LATE BREAKING NEWS</div>';
       const newsLines = lines.slice(1).map(l => l.trim()).filter(Boolean);
       if (newsLines.length) {
         structuredOut += '<div class="wNewsBody">' + newsLines.join(' ').replace(/\n/g, '<br>') + '</div>';
