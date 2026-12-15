@@ -1018,12 +1018,8 @@
   .tagRow{
     display:flex;
     align-items:flex-start;
-    justify-content:space-between;
-    gap:6px;
     margin-left:6px;
   }
-  /* cards no longer show a percentage: arrow sits beside the title */
-  .tagRow .dirArrow{ flex:0 0 auto; align-self:flex-start; height:auto; margin:1px 4px 0 0; font-size:13px; }
   .tag{
     font-size:11px;
     font-weight:950;
@@ -1073,7 +1069,7 @@
     color:#222;
     line-height:1.25;
     display:-webkit-box;
-    -webkit-line-clamp:6;
+    -webkit-line-clamp:4;
     -webkit-box-orient:vertical;
     overflow:hidden;
     cursor:default;
@@ -3088,8 +3084,8 @@ function renderWisdomHtml(raw) {
       if (summary.length) structuredOut += '<div class="wSectionSummary">'+summary.join(' ')+'</div>';
       structuredOut += '</div>';
 
-    } else if (hdr === 'NEWS' || hdr === 'BREAKING NEWS' || hdr === 'LATEST NEWS' || hdr === 'LATE BREAKING NEWS') {
-      structuredOut += '<div class="wSection"><div class="wSectionHdr">LATE BREAKING NEWS</div>';
+    } else if (hdr === 'NEWS' || hdr === 'BREAKING NEWS' || hdr === 'LATEST NEWS') {
+      structuredOut += '<div class="wSection"><div class="wSectionHdr">' + hdr + '</div>';
       const newsLines = lines.slice(1).map(l => l.trim()).filter(Boolean);
       if (newsLines.length) {
         structuredOut += '<div class="wNewsBody">' + newsLines.join(' ').replace(/\n/g, '<br>') + '</div>';
@@ -3214,29 +3210,6 @@ function applyPanelClips(){
 function normalizeDtCode(value){
   return String(value == null ? '' : value).trim().toUpperCase();
 }
-// Date-aware variant for the news-driver cards and disruption events, which are now
-// stored per forecast_date. Picks the selected period's rows; if a period has none
-// (e.g. not yet backfilled), falls back to the newest stored period on/before the
-// selected date, then the newest overall, then legacy undated rows.
-function filterByMeasureForDate(rows, measureCode, fd){
-  const all = filterByMeasure(rows, measureCode);
-  if (!all.length) return all;
-  const norm = d => String(d==null?'':d).trim().slice(0,10);
-  const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d);
-  const target = norm(fd);
-  const exact = all.filter(r => norm(r.forecast_date) === target && target);
-  if (exact.length) return exact;
-  const dated = all.filter(r => isDate(norm(r.forecast_date)));
-  const pick = pool => {
-    const maxd = pool.reduce((m,r)=>{ const d=norm(r.forecast_date); return d>m?d:m; }, '');
-    return pool.filter(r => norm(r.forecast_date) === maxd);
-  };
-  const onBefore = target ? dated.filter(r => norm(r.forecast_date) <= target) : [];
-  if (onBefore.length) return pick(onBefore);
-  if (dated.length)    return pick(dated);
-  return all; // legacy undated (NULL forecast_date) bucket
-}
-
 function filterByMeasure(rows, measureCode){
   const code = normalizeDtCode(measureCode || CONFIG.DEFAULT_DT_CODE);
   return (rows||[]).filter(r => normalizeDtCode(r.dt_code || CONFIG.DEFAULT_DT_CODE) === code);
@@ -3650,6 +3623,9 @@ function renderDrivers(drivers){
       card.innerHTML = `
         <div class="tagRow">
           <div class="tag">${d.driver_category||''}</div>
+        </div>
+        <div class="pctRow">
+          <div class="pct" style="color:${pctColor};">${pctText}</div>
           <div class="dirArrow" style="color:${isUp ? '#2D6B37' : (isDown ? '#B32117' : '#666')};">${arrow}</div>
         </div>
         <div class="desc" title="${(d.driver_details||'').replace(/^Importance\s+\d+[\.\s]+/i,'').trim()}">${cleanDesc}</div>`;
@@ -3896,8 +3872,8 @@ function renderMeasure(measureCode){
     }
   } catch(_){}
   const data = APP.all;
-  const drivers = filterByMeasureForDate(data.drivers, code, APP.selectedForecastDate);
-  const disruptions = filterByMeasureForDate(data.disruptions, code, APP.selectedForecastDate);
+  const drivers = filterByMeasure(data.drivers, code);
+  const disruptions = filterByMeasure(data.disruptions, code);
   const ch = getChannelRow(code) || {};
   // Use executive_predictors first; fall back to normalized predictors.csv when empty
   let predictors = filterByMeasure(data.executive_predictors || [], code);
@@ -4498,6 +4474,36 @@ var HERO_SERIES = {"T5YIE": {"dates": ["2025-06-08", "2025-06-15", "2025-06-22",
     box.style.backgroundImage='none'; box.style.background='transparent'; box.style.filter='none';
     box.innerHTML=svg(s,W,H); shown=k; shownW=W;
   }
+  // LIVE ACTUALS: override the build-time HERO_SERIES snapshot with the current
+  // weekly series published to the blob by the pipeline (actuals.csv), so the trend
+  // chart tracks the latest data instead of going stale. On any failure we keep the
+  // embedded snapshot, so the demo still works offline.
+  (function loadLiveActuals(){
+    try{
+      if(typeof fetchCsv!=='function') return;
+      fetchCsv('actuals.csv').then(function(rows){
+        if(!rows||!rows.length) return;
+        var byCode={};
+        rows.forEach(function(r){
+          var c=r.dt_code||r.DT_CODE||r.code; if(!c) return;
+          var d=String(r.date||r.Date||'').slice(0,10);
+          var v=parseFloat(r.value!=null?r.value:r.Value);
+          if(!d||isNaN(v)) return;
+          (byCode[c]=byCode[c]||[]).push([d,v]);
+        });
+        var n=0;
+        for(var c in byCode){
+          var pts=byCode[c].sort(function(a,b){return a[0]<b[0]?-1:(a[0]>b[0]?1:0);});
+          if(!pts.length) continue;
+          HERO_SERIES[c]={dates:pts.map(function(p){return p[0];}),
+                          prices:pts.map(function(p){return p[1];}),
+                          cur:pts[pts.length-1][1]};
+          n++;
+        }
+        if(n){ shown=''; shownW=0; render(); }   // force a repaint with live data
+      }).catch(function(){ /* keep embedded snapshot */ });
+    }catch(e){}
+  })();
   setInterval(render,400); setTimeout(render,700);
 })();
 </script>
