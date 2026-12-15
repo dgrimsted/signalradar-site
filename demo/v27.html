@@ -4423,11 +4423,18 @@ var HERO_SERIES = {"T5YIE": {"dates": ["2025-06-08", "2025-06-15", "2025-06-22",
     for(var t=0;t<=4;t++){var v=mn+(mx-mn)*t/4,y=Y(v);
       g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="rgba(91,72,45,.11)"/>';
       g+='<text x="'+(pl-6)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+INK+'" font-family="Oswald,system-ui">'+fmt(v)+'</text>';}
-    var xt='', d0=new Date(t0), cm=new Date(d0.getFullYear(), d0.getMonth()+1, 1);
-    while(cm.getTime()<=t1){ var mt=cm.getTime(); if(cm.getMonth()%2===0){ var x=X(mt);
+    var xt='', ticks=[], d0=new Date(t0), cm=new Date(d0.getFullYear(), d0.getMonth()+1, 1);
+    while(cm.getTime()<=t1){ if(cm.getMonth()%2===0) ticks.push(cm.getTime()); cm=new Date(cm.getFullYear(), cm.getMonth()+1, 1); }
+    // Always label the latest data month (e.g. December) even when the every-other-month
+    // rule would skip it; drop any adjacent regular tick that would crowd that end label.
+    var _lt=new Date(t1), lastM=new Date(_lt.getFullYear(), _lt.getMonth(), 1).getTime();
+    if(!ticks.length || ticks[ticks.length-1]!==lastM) ticks.push(lastM);
+    var lastX=X(lastM);
+    for(var ti=0;ti<ticks.length;ti++){ var mt=ticks[ti];
+        if(mt!==lastM && Math.abs(X(mt)-lastX)<22) continue;
+        var x=X(mt);
         xt+='<line x1="'+x.toFixed(1)+'" y1="'+cBot+'" x2="'+x.toFixed(1)+'" y2="'+(cBot+4)+'" stroke="#9a8f79"/>';
         xt+='<text x="'+x.toFixed(1)+'" y="'+(cBot+16)+'" text-anchor="middle" font-size="9.5" fill="'+INK+'" font-family="Oswald,system-ui">'+mLbl(mt)+'</text>'; }
-      cm=new Date(cm.getFullYear(), cm.getMonth()+1, 1); }
     var d='',ar='M'+X(t0).toFixed(1)+' '+cBot+' ';
     for(var i=0;i<n;i++){var x=X(ms(hd[i])),y=Y(h[i]); d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '; ar+='L'+x.toFixed(1)+' '+y.toFixed(1)+' ';}
     ar+='L'+X(t1).toFixed(1)+' '+cBot+' Z';
