@@ -2281,7 +2281,17 @@
 .v26-sec-p{font-size:13px;line-height:1.62;color:#2a2720;margin:0;white-space:pre-wrap;}
 /* v26: "What's changed" link (inside the existing Math/AI box) + council-of-experts dialog */
 #v26WcModalOv .v26-modal{max-width:860px;}
-#v26WcModalOv .v26-wc-seats{max-width:620px;margin-left:auto;margin-right:auto;}
+#v26WcModalOv .v26-wc-seats{max-width:720px;margin:4px auto 10px;gap:16px 18px;}
+#v26WcModalOv .v26-wc-seat{padding:13px 16px 14px;}
+#v26WcModalOv .v26-wc-name{font-size:11.5px;}
+#v26WcModalOv .v26-wc-role{font-size:12px;}
+#v26WcModalOv .v26-wc-num{font-size:26px;}
+#v26WcModalOv .v26-wc-was{font-size:12.5px;}
+#v26WcModalOv .v26-wc-say{font-size:14.5px;}
+#v26WcModalOv .v26-wc-why{font-size:13px;}
+#v26WcModalOv .v26-wc-tag{font-size:11.5px;}
+.v26-wc-wins{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;}
+.v26-wc-council-h{font-size:15px !important;letter-spacing:.12em;text-align:center;margin:20px 0 2px !important;}
 #aiCompareBox{margin-top:16px;}
 .v26-wc-link{display:block;align-self:center;border:none;background:none;padding:0;margin:10px auto 0;
   font:600 12px/1.4 inherit;text-align:center;max-width:100%;color:#B5781C;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
@@ -7036,9 +7046,9 @@ window.SR_WHATS_CHANGED = {
     var cmap={low:['LOW CONVICTION','#8a7f6b','#efe9dd'],med:['MEDIUM CONVICTION','#9a6a12','#f6ecd8'],medium:['MEDIUM CONVICTION','#9a6a12','#f6ecd8'],high:['HIGH CONVICTION','#3f7b4a','#e2efe0']};
     var cv=cmap[String(wc.conviction||'').toLowerCase()];
     var h='';
-    h+='<div class="v26-wc-wins">'+wc.windows.map(esc).join('<br>')+'</div>';
+    h+='<div class="v26-wc-wins">'+wc.windows.map(function(w){return '<span>'+esc(w)+'</span>';}).join('')+'</div>';
     h+='<p class="v26-lede">'+esc(wc.lede)+'</p>';
-    h+='<div class="v26-sec-h">Council of forecasts</div>';
+    h+='<div class="v26-sec-h v26-wc-council-h">Council of forecasts</div>';
     h+='<div class="v26-wc-spread" id="v26WcSpread"></div>';
     h+='<div class="v26-wc-spread-cap">Filled dots: forecasts of '+esc(mmdd(ch.forecast_date||ch.ForecastPeriod))+'. Hollow dots: where each stood on '+esc(mmdd(wc.prior))+'. '+esc(wc.priceLabel||'Price')+' at each forecast: '+esc(fmt(wc.price.prev,code))+' ('+esc(wc.price.prevDate)+') &rarr; '+esc(fmt(wc.price.cur,code))+' ('+esc(wc.price.curDate)+'), '+chg(wc.price.prev,wc.price.cur,code)+'.</div>';
     h+='<div class="v26-wc-seats">'+wc.voices.map(function(v){
