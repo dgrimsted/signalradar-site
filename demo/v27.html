@@ -2311,6 +2311,15 @@
 .v26-wc-src{font-size:11px;color:#8a7f6b;border-top:1px solid #ece5d8;margin-top:16px;padding-top:9px;}
 .v26-wc-src a{color:inherit;}
 @media (max-width:560px){ .v26-wc-seats{grid-template-columns:1fr;} }
+/* narrow desktop layout (scaled iPad landscape, smaller laptops): keep the projection card's contents inside it */
+@media (min-width:1201px) and (max-width:1500px){
+  .v24c-heroRow{gap:10px;}
+  .v24c-bigPct{font-size:clamp(28px, 12cqi, 60px);}
+  #aiCompareBox{max-width:100%;box-sizing:border-box;padding:10px 12px;column-gap:10px;font-size:12px;}
+}
+@media (min-width:1201px) and (max-width:1320px){
+  #aiCompareBox{padding:9px 10px;column-gap:8px;font-size:11px;}
+}
 /* tablet (stacked) layout fixes: forces list rows no longer stretch; forecast dropdown stays on screen */
 @media (max-width:1200px){
   .v25-forces-wrap{--v25-row-pad:7px !important;--v25-row-font:12.5px !important;--v25-bar-h:10px !important;height:auto !important;max-height:none !important;}
