@@ -1,5 +1,21 @@
 <!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* iPad landscape: show the desktop layout scaled to fit (desktop browsers ignore the viewport tag). */
+(function(){
+  var DEF='width=device-width, initial-scale=1, viewport-fit=cover', WIDE='width=1366, viewport-fit=cover';
+  function land(){ try{ if(screen.orientation&&screen.orientation.type) return screen.orientation.type.indexOf('landscape')===0; }catch(e){}
+    return Math.abs(window.orientation||0)===90; }
+  function fit(){
+    var m=document.querySelector('meta[name="viewport"]'); if(!m) return;
+    var longSide=Math.max(screen.width,screen.height), touch=('ontouchstart' in window)||navigator.maxTouchPoints>1;
+    m.setAttribute('content', (touch && land() && longSide>=1000 && longSide<1366) ? WIDE : DEF);
+  }
+  fit();
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,60); });
+  try{ screen.orientation && screen.orientation.addEventListener('change', fit); }catch(e){}
+})();
+</script>
 <title>SignalRadar — Executive Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@500;700;800;900&display=swap" rel="stylesheet">

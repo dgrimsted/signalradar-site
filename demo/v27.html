@@ -2279,6 +2279,44 @@
 .v26-sec-h{font:800 11.5px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.05em;
   text-transform:uppercase;color:#B5781C;margin:16px 0 5px;}
 .v26-sec-p{font-size:13px;line-height:1.62;color:#2a2720;margin:0;white-space:pre-wrap;}
+/* v26: "What's changed" link (inside the existing Math/AI box) + council-of-experts dialog */
+#aiCompareBox{margin-top:16px;}
+.v26-wc-link{display:block;align-self:center;border:none;background:none;padding:0;margin:10px auto 0;
+  font:600 12px/1.4 inherit;text-align:center;max-width:100%;color:#B5781C;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.v26-wc-link:hover{color:#8a5a12;}
+.v26-wc-wins{font-size:12px;line-height:1.55;color:#6b6355;margin:0 0 12px;}
+.v26-wc-up{color:#3f7b4a;font-weight:700;} .v26-wc-dn{color:#B9403F;font-weight:700;} .v26-wc-flat{color:#8a7f6b;font-weight:700;}
+.v26-wc-spread{margin:4px 0 6px;} .v26-wc-spread svg{display:block;width:100%;height:auto;}
+.v26-wc-spread-cap{font-size:11.5px;color:#8a7f6b;margin:0 0 12px;}
+.v26-wc-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px;}
+.v26-wc-seat{border:1px solid #e7ddca;border-top:3px solid var(--vc);border-radius:8px;background:#fbf8f2;padding:10px 12px 11px;}
+.v26-wc-seat.ai{background:#fff8ea;border-color:#e2c48f;border-top-color:var(--vc);}
+.v26-wc-who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.v26-wc-name{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vc);}
+.v26-wc-role{font-size:11px;color:#8a7f6b;margin:1px 0 4px;}
+.v26-wc-num{font:700 22px/1.15 'Playfair Display',Georgia,serif;color:#1d2a3a;}
+.v26-wc-was{font-size:11.5px;color:#6b6355;}
+.v26-wc-say{font:italic 13px/1.5 Georgia,'Playfair Display',serif;color:#2a2720;margin:7px 0 0;}
+.v26-wc-why{font-size:12px;line-height:1.5;color:#4a443a;margin:5px 0 0;}
+.v26-wc-seat.sat{background:#f7f4ee;border-top-style:dashed;opacity:.85;}
+.v26-wc-out{font:600 15px/1.3 inherit;color:#8a7f6b;padding:4px 0 2px;}
+.v26-wc-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#3f7b4a;margin-top:6px;}
+.v26-wc-pts{margin:0 0 4px;padding:0;list-style:none;}
+.v26-wc-pts li{position:relative;padding-left:14px;margin:0 0 6px;font-size:13px;line-height:1.55;color:#2a2720;}
+.v26-wc-pts li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#B5781C;}
+.v26-wc-ev{border-left:3px solid #e7ddca;padding:2px 0 2px 10px;margin:0 0 9px;font-size:13px;line-height:1.55;color:#2a2720;}
+.v26-wc-ev.dn{border-left-color:#B9403F;} .v26-wc-ev.up{border-left-color:#3f7b4a;}
+.v26-wc-ev b{display:block;} .v26-wc-ev small{color:#8a7f6b;font-size:11.5px;}
+.v26-wc-exec{background:#f6efe1;border-radius:8px;padding:10px 12px;margin-top:4px;}
+.v26-wc-src{font-size:11px;color:#8a7f6b;border-top:1px solid #ece5d8;margin-top:16px;padding-top:9px;}
+.v26-wc-src a{color:inherit;}
+@media (max-width:560px){ .v26-wc-seats{grid-template-columns:1fr;} }
+/* tablet (stacked) layout fixes: forces list rows no longer stretch; forecast dropdown stays on screen */
+@media (max-width:1200px){
+  .v25-forces-wrap{--v25-row-pad:7px !important;--v25-row-font:12.5px !important;--v25-bar-h:10px !important;height:auto !important;max-height:none !important;}
+  #forecastDateWrap #forecastDateSelect{width:auto !important;max-width:100% !important;flex:0 0 auto !important;}
+}
+
 </style>
 <style id="v27fix">@media (min-width:721px){#panel1{max-height:300px!important;overflow-y:auto!important;}.v26-aispacer{flex:0 0 auto!important;min-height:6px!important;}.v24c-forces{min-height:270px!important;}#panel23{min-height:270px!important;}#panel23Line1{min-height:170px!important;max-height:320px!important;overflow-y:auto!important;}}</style>
 </head>
@@ -2437,6 +2475,7 @@
         <div class="v26-aibox-row"><span class="v26-aibox-k">Math(ML) FORECAST:</span><span class="v26-aibox-v" id="aiMathVal">&mdash;</span><button type="button" class="v26-aibox-info" id="aiInfoBtn" onclick="openAiDialog()" title="How the AI-enhanced forecast works" aria-label="How the AI-enhanced forecast works">i</button></div>
         <div class="v26-aibox-row v26-aibox-airow"><span class="v26-aibox-k">AI ENHANCED FORECAST:</span><span class="v26-aibox-v v26-aibox-aiv" id="aiEnhVal">&mdash;</span></div>
       </div>
+      <button type="button" class="v26-wc-link" id="wcLinkBtn" onclick="openWhatChanged()" style="display:none"></button>
       <div class="v26-aispacer"></div>
     </div><!-- /.v24c-inner -->
 
@@ -4531,6 +4570,2496 @@ var HERO_SERIES = {"T5YIE": {"dates": ["2025-06-08", "2025-06-15", "2025-06-22",
     }catch(e){}
   })();
   setInterval(render,400); setTimeout(render,700);
+})();
+</script>
+
+<script>
+/* v26: "What's changed" as a council of four forecasts. Sample content (prototype).
+   Production: build one entry per DT_CODE + forecast_date from columns written by the weekly AI step. */
+window.SR_WHATS_CHANGED = {
+  "CL=F|2026-12-13": {
+    measure: "WTI crude oil",
+    prior: "2026-12-06",
+    windows: ["Forecast of 12/06: 16-week average for 12/06 – 03/28",
+              "Forecast of 12/13: 16-week average for 12/13 – 04/04"],
+    lede: "Four forecasts sit on the council. This week they spread further apart: oil fell on Iran de-escalation, the market signal followed it sharply lower, the news-enhanced math rose anyway, the AI held its ground, and Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+    price: {prev:83.15, prevDate:"12/04", cur:77.20, curDate:"12/11"},
+    conviction: "med",
+    voices: [
+      {id:"mkt", name:"Market signal", role:"Math (ML) · economic and market data", color:"#5B6F8A", prev:99.91, cur:63.26,
+       say:"“The economic and market data point lower. I see oil averaging about $63.”",
+       why:"Cut its view by more than a third with the same model as last week. This voice swings the most from week to week."},
+      {id:"news", name:"News-enhanced", role:"Math (ML) · scored news history", color:"#B5781C", prev:82.17, cur:86.99,
+       tag:"✓ Shown as Math (ML) on the card",
+       say:"“Five years of scored news and market history support the mid-$80s.”",
+       why:"Rose $4.82: $0.95 from the window moving a week, $3.87 from higher January–March estimates. This week’s oil news actually turned more negative."},
+      {id:"ai", name:"AI-enhanced", role:"Weighs both, plus live news, futures and betting markets", color:"#3f7b4a", prev:84.00, cur:83.50, ai:true,
+       tag:"✓ Headline forecast on the card",
+       say:"“Price and futures have fallen. I’ll stay below the math until the Iran de-escalation shows up in its data.”",
+       why:"Barely moved while the math rose, so it now sits $3.49 below it (last week $1.83 above). Futures for the period are about $76."},
+      {id:"cust", name:"Acme plan", role:"Your own forecast", color:"#7A4E8C", prev:109.01, cur:109.01, fromChannel:"CustomerForecast",
+       say:"“Our plan assumes about $109.”",
+       why:"Unchanged. It sits $22 above the highest SignalRadar forecast and $32 above today’s price."}
+    ],
+    agree: [
+      "All three SignalRadar forecasts put the 16-week average below $87, well under Acme’s $109.",
+      "The two forecasts with the best track records, news-enhanced and AI, sit within $3.50 of each other ($83.50–$86.99)."
+    ],
+    split: [
+      "Market signal vs news-enhanced: a $24 gap, the widest at the table. The market data reads the year ahead far more bearishly than the news does.",
+      "Direction this week: market signal and AI moved down with the price; the news-enhanced math moved up against it.",
+      "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $22 or more."
+    ],
+    events: [
+      {dir:"dn", t:"Iran de-escalation", meta:"Down · major · Dec 11 · after our news scoring ran",
+       p:"Moves in Washington and Israel raised hopes of easing tensions with Iran. WTI fell almost 6% on Friday to $77.20, its lowest since August."},
+      {dir:"dn", t:"Inventory builds, softer demand and a Fed rate hike", meta:"Down · moderate · all week · in our news scores",
+       p:"Rising U.S. stocks, weaker Chinese demand, forecasts of a supply surplus and the Fed’s Dec 9 rate increase weighed on prices."},
+      {dir:"up", t:"Texas pipeline explosion", meta:"Up · minor · in the AI forecast only",
+       p:"Supports prices, but too small to offset the move on Iran."}
+    ],
+    exec: [
+      "<b>Where the strongest voices meet:</b> $83.50–$86.99. That is a defensible planning range for the next 16 weeks.",
+      "<b>The downside case:</b> the market signal’s $63. Unlikely to be the answer, but it is the scenario to stress-test.",
+      "<b>Question for the team:</b> Acme’s plan carries $22+ more than any SignalRadar view. Is that cushion deliberate?",
+      "<b>What would settle the debate:</b> whether next week’s news-enhanced math absorbs the Iran de-escalation, and whether futures (about $76) hold."
+    ],
+    sources: [
+      ["Reuters via Euronext, Dec 11","https://live.euronext.com/en/financial-news/oil-falls-us-house-vote-curb-iran-war-netanyahu-departure"],
+      ["EnergyNow weekly close","https://energynow.com/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/"],
+      ["EnergyNow, Dec 4","https://energynow.com/2026/12/oil-prices-fall-friday-as-u-s-job-losses-and-rising-inventories-fuel-oversupply-concerns-wti-closes-at-83-15-brent-at-91-63/"]
+    ]
+  }
+};
+/* Council of forecasts: generated by build_council.py (12/06 -> 12/13). */
+(function(){ var D={
+ "ALI=F|2026-12-13": {
+  "measure": "Aluminum",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they stayed about as far apart. The price fell 0.7%; all three SignalRadar forecasts fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 2929.25,
+   "prevDate": "12/04",
+   "cur": 2908.0,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 2813.5171,
+    "cur": 2690.059,
+    "say": "“The economic and market data point to about $2,690.”",
+    "why": "Cut its view 4.4%, using a different model from last week (ridgeShort → MLFull)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 3701.3697,
+    "cur": 3579.2881,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $3,579.”",
+    "why": "Fell $122 (3.3%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 3200.0,
+    "cur": 3150.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks too high to me. I’m planning on about $3,150.”",
+    "why": "Fell 1.6%. It sits $429 below the math (last week $501 below). Futures for the period are about $2,778."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 4217.2451,
+    "cur": 4217.2451,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $4,217.”",
+    "why": "Unchanged. It sits $638 above the highest SignalRadar forecast and $1,309 above today’s price."
+   }
+  ],
+  "agree": [
+   "The news-enhanced math and the AI are the closest pair, within $429 of each other ($3,150–$3,579)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $1,527 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $638 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Aluminium led LME losses",
+    "meta": "Down · major · week to Dec 11",
+    "p": "Aluminium fell the most of the base metals on the week as Fed pressure hit metals."
+   },
+   {
+    "dir": "dn",
+    "t": "LME tightens rules after squeeze",
+    "meta": "Down · moderate · in the AI forecast only",
+    "p": "New LME rules aimed at the recent squeeze make squeeze-driven gains more likely to fade."
+   },
+   {
+    "dir": "flat",
+    "t": "Very volatile cash price",
+    "meta": "Both ways · Dec 15–16 · after this forecast ran",
+    "p": "LME cash aluminium fell 9.8% on Dec 15, then rose 5.6% on Dec 16 to $2,925."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $3,150–$3,579. That is a wide band (12%); plan to the middle and stress-test the edges.",
+   "<b>The downside case:</b> the market signal’s $2,690. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $638 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether LME prices settle near $2,900–3,000 now that the squeeze rules are in."
+  ],
+  "sources": [
+   [
+    "Fastmarkets, Dec 11",
+    "https://www.fastmarkets.com/insights/lme-base-metals-mostly-decline-week-on-week-aluminium-leads-losses-amid-fed-pressure/"
+   ],
+   [
+    "MeltValue LME, Dec 16",
+    "https://meltvalue.com/lme-prices-on/2026-12-16"
+   ]
+  ]
+ },
+ "BALTIC_DRY|2026-12-13": {
+  "measure": "Baltic Dry Index",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The index fell 1.5%; all three SignalRadar forecasts rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Index",
+  "price": {
+   "prev": 3298.0,
+   "prevDate": "12/04",
+   "cur": 3247.0,
+   "curDate": "12/11"
+  },
+  "conviction": "low",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 1259.4028,
+    "cur": 2230.7396,
+    "say": "“The economic and market data point to about 2,231.”",
+    "why": "Raised its view 77.1%, using a different model from last week (ridgeMid → ridgeShort)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 3012.8963,
+    "cur": 3035.9979,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about 3,036.”",
+    "why": "Rose 23 (0.8%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 3075.0,
+    "cur": 3120.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little low to me. I’m planning on about 3,120.”",
+    "why": "Rose 1.5%. It sits 84 above the math (last week 62 above)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 3338.9011,
+    "cur": 3338.9011,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about 3,339.”",
+    "why": "Unchanged. It sits 219 above the highest SignalRadar forecast and 92 above today’s level."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be below today’s level (3,247).",
+   "The news-enhanced math and the AI are the closest pair, within 84 of each other (3,036–3,120)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a 1,108 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by 219 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Index eased late in the week",
+    "meta": "Down · minor · Dec 10–11",
+    "p": "After a two-month high on Dec 9, the index slipped to 3,247 on Friday, down about 1.5% on the week, partly on lower iron ore prices."
+   },
+   {
+    "dir": "up",
+    "t": "Smaller ships strong",
+    "meta": "Up · minor · Dec 11",
+    "p": "Supramax rates hit their highest since July 2022."
+   },
+   {
+    "dir": "up",
+    "t": "Drone strike on a Baltic port",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Ukrainian strikes on a Russian chemical plant and Baltic port could disrupt some cargo flows."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> 3,036–3,120. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s 2,231. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is 219 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether capesize rates hold up after the dip in iron ore."
+  ],
+  "sources": [
+   [
+    "Trading Economics, Dec 11",
+    "https://tradingeconomics.com/commodity/baltic/news/609203"
+   ],
+   [
+    "Trading Economics, Dec 14",
+    "https://tradingeconomics.com/commodity/baltic/news/609509"
+   ]
+  ]
+ },
+ "BZ=F|2026-12-13": {
+  "measure": "Brent crude oil",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 9.2%; all three SignalRadar forecasts rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 91.63,
+   "prevDate": "12/04",
+   "cur": 83.17,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 68.6227,
+    "cur": 88.8964,
+    "say": "“The economic and market data point to about $88.90.”",
+    "why": "Raised its view 29.5%, using a different model from last week (ridgeMid → lassoFull)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 85.9808,
+    "cur": 92.2233,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $92.22.”",
+    "why": "Rose $6.24 (7.3%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 88.5,
+    "cur": 89.5,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $89.50.”",
+    "why": "Rose 1.1%. It sits $2.72 below the math (last week $2.52 above). Futures for the period are about $83.38."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 86.6423,
+    "cur": 86.6423,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $86.64.”",
+    "why": "Unchanged. It sits $2.25 below the lowest SignalRadar forecast and $3.47 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($83.17).",
+   "The market signal and the AI are the closest pair, within $0.60 of each other ($88.90–$89.50)."
+  ],
+  "split": [
+   "The news-enhanced math vs Acme’s plan: a $5.58 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $2.25 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Iran de-escalation",
+    "meta": "Down · major · Dec 10–11 · after our news scoring ran",
+    "p": "A U.S. House vote and a change of government in Israel eased fears of renewed fighting with Iran. Brent fell 6% on Friday to $84.77, down 7.5% on the week."
+   },
+   {
+    "dir": "dn",
+    "t": "U.S. crude stocks and a Fed hike",
+    "meta": "Down · moderate · Dec 9 · in our news scores",
+    "p": "U.S. crude inventories rose 2.4 million barrels, nearly twice the forecast, and the Fed’s rate increase lifted the dollar."
+   },
+   {
+    "dir": "up",
+    "t": "Iran’s winter energy crisis",
+    "meta": "Up · minor · Dec 10 · in the AI forecast only",
+    "p": "Iran shut its government for a day to conserve heating gas. Physical North Sea cargoes stayed priced well above futures."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $89.50–$92.22. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $2.25 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether the Iran de-escalation holds, and whether physical cargo prices fall toward futures for the period (about $83)."
+  ],
+  "sources": [
+   [
+    "Energy Edge recap, Dec 11",
+    "https://buttondown.com/bertbeck/archive/energy-edge-after-market-recap-friday-december-11/"
+   ],
+   [
+    "Nation Thailand, Dec 9",
+    "https://www.nationthailand.com/news/world/40074465"
+   ],
+   [
+    "Energy News, Dec 14",
+    "https://energynews.pro/en/brent-rebounds-after-hitting-its-lowest-settlement-since-the-summer"
+   ]
+  ]
+ },
+ "DX-Y.NYB|2026-12-13": {
+  "measure": "U.S. dollar index",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The index rose 1.0%; the market signal fell; the news-enhanced math and the AI rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Index",
+  "price": {
+   "prev": 104.9,
+   "prevDate": "12/04",
+   "cur": 105.92,
+   "curDate": "12/14"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 105.091,
+    "cur": 102.7291,
+    "say": "“The economic and market data point to about 102.73.”",
+    "why": "Cut its view 2.2%, using a different model from last week (ridgeMid → elasticFull)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 103.9664,
+    "cur": 104.4809,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about 104.48.”",
+    "why": "Rose 0.51 (0.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 104.1,
+    "cur": 104.7,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“I agree with the math: about 104.70.”",
+    "why": "Rose 0.6%. It sits 0.22 above the math (last week 0.13 above). Futures for the period are about 105.26."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 97.4485,
+    "cur": 97.4485,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about 97.45.”",
+    "why": "Unchanged. It sits 5.28 below the lowest SignalRadar forecast and 8.47 below today’s level."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be below today’s level (105.92).",
+   "The news-enhanced math and the AI are the closest pair, within 0.22 of each other (104.48–104.70)."
+  ],
+  "split": [
+   "The AI vs Acme’s plan: a 7.25 gap, the widest at the table.",
+   "Direction this week: the news-enhanced math and the AI moved up; the market signal moved down.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by 5.28 or more."
+  ],
+  "events": [
+   {
+    "dir": "up",
+    "t": "Fed hiked and signaled more",
+    "meta": "Up · major · Dec 9 · in our news scores",
+    "p": "The Fed raised rates to 4.00–4.25% and pointed to further increases in 2027."
+   },
+   {
+    "dir": "up",
+    "t": "21-month high",
+    "meta": "Up · moderate · Dec 10",
+    "p": "The index jumped 1% to 105.75 as stocks sold off, its highest since March 2025 and a seventh straight weekly gain."
+   },
+   {
+    "dir": "dn",
+    "t": "Funds positioned short",
+    "meta": "Down · minor · Dec 8 · in the AI forecast only",
+    "p": "Leveraged funds built their largest net short in dollar index futures since September."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> 104.48–104.70. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is 5.28 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> the ECB (Dec 17) and Bank of Japan decisions. A hawkish ECB would narrow the rate gap that is lifting the dollar."
+  ],
+  "sources": [
+   [
+    "Kalkine, Dec 11",
+    "https://kalkine.ca/news/economic-news/what-is-driving-the-dollar-index-up-1-to-10575-after-the-fed-hike"
+   ],
+   [
+    "Forex.com, Dec 11",
+    "https://www.forex.com/en-us/news-and-analysis/usd-drives-for-7th-week-of-gains-as-ecb-boj-loom-for-the-week-ahead/"
+   ]
+  ]
+ },
+ "GASDESW|2026-12-13": {
+  "measure": "U.S. diesel (retail)",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Three forecasts sit on the council; the news-enhanced math sat out this week because the market signal has the better track record. Since 12/06 they spread further apart. The price fell 3.4%; both SignalRadar forecasts fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 5.4609,
+   "prevDate": "12/07",
+   "cur": 5.2756,
+   "curDate": "12/13"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 5.3831,
+    "cur": 4.9656,
+    "say": "“The economic and market data point to about $4.97.”",
+    "why": "Fell 7.8% this week. Its track record has beaten the news-enhanced forecast for U.S. diesel (retail), so this is the number on the card.",
+    "tag": "✓ Shown as Math (ML) on the card"
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "sat": true,
+    "say": "“Sitting this one out.”",
+    "why": "The market signal has had the better track record for U.S. diesel (retail) lately, so the news-enhanced forecast isn’t used on the card this week."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 5.5,
+    "cur": 5.12,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little low to me. I’m planning on about $5.12.”",
+    "why": "Fell 6.9%. It sits $0.15 above the math (last week $0.12 above)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 5.3314,
+    "cur": 5.3314,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $5.33.”",
+    "why": "Unchanged. It sits $0.21 above the highest SignalRadar forecast and $0.06 above today’s price."
+   }
+  ],
+  "agree": [
+   "Both SignalRadar forecasts expect the 16-week average to be below today’s price ($5.28).",
+   "The market signal and the AI are the closest pair, within $0.15 of each other ($4.97–$5.12)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $0.37 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $0.21 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Crude and diesel futures fell",
+    "meta": "Down · major · Dec 11",
+    "p": "Iran de-escalation took ULSD futures down 3.9% on the week."
+   },
+   {
+    "dir": "dn",
+    "t": "Pump price down 27¢ in a week",
+    "meta": "Down · major · Dec 15 · after this forecast ran",
+    "p": "EIA’s national average fell to $5.015, still $1.41 above a year ago."
+   },
+   {
+    "dir": "up",
+    "t": "Emergency fuel waivers",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "EPA granted emergency diesel waivers for Texas amid Middle East supply disruptions, a sign supply is still tight."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $4.97–$5.12. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $0.21 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> how quickly the weekly drops continue. The 12/13 forecast doesn’t include the Dec 15 reading yet."
+  ],
+  "sources": [
+   [
+    "FleetOwner, EIA Dec 15",
+    "https://www.fleetowner.com/emissions-efficiency/news/55425478/weekly-diesel-and-gas-prices-drop-as-eia-projects-lower-oil-costs-in-2027"
+   ]
+  ]
+ },
+ "GASREGCOVW|2026-12-13": {
+  "measure": "U.S. regular gasoline (retail)",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 1.6%; the market signal rose; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 3.4789,
+   "prevDate": "12/07",
+   "cur": 3.4228,
+   "curDate": "12/13"
+  },
+  "conviction": "low",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 3.1943,
+    "cur": 3.6613,
+    "say": "“The economic and market data point to about $3.66.”",
+    "why": "Raised its view 14.6%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 4.0626,
+    "cur": 3.6098,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $3.61.”",
+    "why": "Fell $0.45 (11.1%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 3.8,
+    "cur": 3.5,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $3.50.”",
+    "why": "Fell 7.9%. It sits $0.11 below the math (last week $0.26 below)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 3.8135,
+    "cur": 3.8135,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $3.81.”",
+    "why": "Unchanged. It sits $0.15 above the highest SignalRadar forecast and $0.39 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($3.42).",
+   "The market signal and the news-enhanced math are the closest pair, within $0.05 of each other ($3.61–$3.66)."
+  ],
+  "split": [
+   "The AI vs Acme’s plan: a $0.31 gap, the widest at the table.",
+   "Direction this week: the market signal moved up; the news-enhanced math and the AI moved down.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $0.15 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "12 straight weekly declines",
+    "meta": "Down · major · Dec 14 · EIA survey · after this forecast ran",
+    "p": "The national average for regular fell 7¢ to $3.39, down 42¢ in four weeks and the lowest since early March."
+   },
+   {
+    "dir": "dn",
+    "t": "Wholesale gasoline fell on Iran de-escalation",
+    "meta": "Down · moderate · Dec 10–11",
+    "p": "RBOB futures dropped almost 5% on the week, which usually reaches the pump within a few weeks."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $3.50–$3.61. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $0.15 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether wholesale gasoline stabilizes. Pump prices usually trail it by a few weeks."
+  ],
+  "sources": [
+   [
+    "US Gas Gauge, EIA Dec 14",
+    "https://usgasgauge.com/gas-prices/this-week"
+   ],
+   [
+    "Energy Edge recap, Dec 11",
+    "https://buttondown.com/bertbeck/archive/energy-edge-after-market-recap-friday-december-11/"
+   ]
+  ]
+ },
+ "GC=F|2026-12-13": {
+  "measure": "Gold",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 1.2%; the market signal rose; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 3783.3,
+   "prevDate": "12/04",
+   "cur": 3738.1,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 3647.6165,
+    "cur": 3771.025,
+    "say": "“The economic and market data point to about $3,771.”",
+    "why": "Raised its view 3.4%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 4136.7286,
+    "cur": 4081.6736,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $4,082.”",
+    "why": "Fell $55.06 (1.3%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 4000.0,
+    "cur": 3950.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $3,950.”",
+    "why": "Fell 1.2%. It sits $132 below the math (last week $137 below). Futures for the period are about $3,756."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 4515.0132,
+    "cur": 4515.0132,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $4,515.”",
+    "why": "Unchanged. It sits $433 above the highest SignalRadar forecast and $777 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($3,738).",
+   "The news-enhanced math and the AI are the closest pair, within $132 of each other ($3,950–$4,082)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $744 gap, the widest at the table.",
+   "Direction this week: the market signal moved up; the news-enhanced math and the AI moved down.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $433 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Hawkish Fed",
+    "meta": "Down · major · Dec 9–10 · in our news scores",
+    "p": "Gold hit a three-week high on Dec 9, then fell nearly 2% the next day when the Fed signaled more hikes in 2027. It ended the week down 1.7% at $3,729."
+   },
+   {
+    "dir": "dn",
+    "t": "Dollar at a 21-month high",
+    "meta": "Down · moderate · Dec 10",
+    "p": "A stronger dollar makes gold more expensive for most buyers."
+   },
+   {
+    "dir": "up",
+    "t": "Strong physical delivery demand",
+    "meta": "Up · minor · Dec 9 · in the AI forecast only",
+    "p": "788 COMEX delivery notices on Dec 9 pointed to heightened physical demand."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $3,950–$4,082. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s $3,771. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $433 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether markets keep pricing the Fed’s 2027 hikes, and the ECB and Bank of Japan decisions."
+  ],
+  "sources": [
+   [
+    "Beinsure, Dec 10",
+    "https://beinsure.com/news/gold-prices-fall-as-fed-rate-hike-pressures-precious-metals/"
+   ],
+   [
+    "Bullion Trading weekly recap",
+    "https://bulliontradingllc.com/news/week/2026-12-11/"
+   ]
+  ]
+ },
+ "HG=F|2026-12-13": {
+  "measure": "Copper",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The price fell 6.0%; the market signal and the AI fell; the news-enhanced math rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 5.578,
+   "prevDate": "12/04",
+   "cur": 5.2435,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 5.4642,
+    "cur": 5.3729,
+    "say": "“The economic and market data point to about $5.37.”",
+    "why": "Cut its view 1.7%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 6.6914,
+    "cur": 6.8661,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $6.87.”",
+    "why": "Rose $0.17 (2.6%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 6.1,
+    "cur": 6.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks too high to me. I’m planning on about $6.00.”",
+    "why": "Fell 1.6%. It sits $0.87 below the math (last week $0.59 below). Futures for the period are about $5.47."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 6.4171,
+    "cur": 6.4171,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $6.42.”",
+    "why": "Unchanged. It sits inside the SignalRadar range."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($5.24).",
+   "The market signal and the AI are the closest pair, within $0.63 of each other ($5.37–$6.00).",
+   "Acme’s plan sits inside the SignalRadar range."
+  ],
+  "split": [
+   "The market signal vs the news-enhanced math: a $1.49 gap, the widest at the table.",
+   "Direction this week: the news-enhanced math moved up; the market signal and the AI moved down."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Base metals slipped on Fed pressure",
+    "meta": "Down · moderate · week to Dec 11",
+    "p": "LME three-month copper fell 1.2% on the week to about $12,025 a tonne."
+   },
+   {
+    "dir": "dn",
+    "t": "U.S. import collapse",
+    "meta": "Down · moderate · in the AI forecast only",
+    "p": "U.S. copper imports fell nearly 50% in November as tariff-driven buying faded, leaving an inventory overhang."
+   },
+   {
+    "dir": "dn",
+    "t": "Broad sell-off",
+    "meta": "Down · moderate · Dec 10",
+    "p": "All 11 S&P 500 sectors fell and the index dropped 2.9% on AI funding fears and rate-hike worries."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $6.00–$6.87. That is a wide band (13%); plan to the middle and stress-test the edges.",
+   "<b>The downside case:</b> the market signal’s $5.37. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan sits inside the range. Where in it does the plan want to be?",
+   "<b>What would settle the debate:</b> how fast U.S. inventories work down. The longer-term supply-deficit story for copper is unchanged."
+  ],
+  "sources": [
+   [
+    "Fastmarkets, Dec 11",
+    "https://www.fastmarkets.com/insights/lme-base-metals-mostly-decline-week-on-week-aluminium-leads-losses-amid-fed-pressure/"
+   ],
+   [
+    "Investrade, Dec 10",
+    "https://investrade.com/market-review-december-10-2026/"
+   ]
+  ]
+ },
+ "HO=F|2026-12-13": {
+  "measure": "Heating oil (ULSD)",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 9.4%; the market signal rose; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 3.46,
+   "prevDate": "12/04",
+   "cur": 3.1343,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 1.9379,
+    "cur": 4.1671,
+    "say": "“The economic and market data point to about $4.17.”",
+    "why": "Raised its view 115.0%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 3.3365,
+    "cur": 3.3212,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $3.32.”",
+    "why": "Fell $0.02 (0.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 3.42,
+    "cur": 3.27,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $3.27.”",
+    "why": "Fell 4.4%. It sits $0.05 below the math (last week $0.08 above). Futures for the period are about $3.19."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 4.0541,
+    "cur": 4.0541,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $4.05.”",
+    "why": "Unchanged. It sits inside the SignalRadar range."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($3.13).",
+   "The news-enhanced math and the AI are the closest pair, within $0.05 of each other ($3.27–$3.32).",
+   "Acme’s plan sits inside the SignalRadar range."
+  ],
+  "split": [
+   "The market signal vs the AI: a $0.90 gap, the widest at the table.",
+   "Direction this week: the market signal moved up; the news-enhanced math and the AI moved down."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Iran de-escalation pulled crude lower",
+    "meta": "Down · major · Dec 11 · after our news scoring ran",
+    "p": "ULSD futures fell 3.9% on the week, less than crude, to their lowest settle of the month."
+   },
+   {
+    "dir": "dn",
+    "t": "Fed hike and a stronger dollar",
+    "meta": "Down · moderate · Dec 9–10 · in our news scores",
+    "p": "The Fed raised rates and signaled more in 2027. The dollar hit a 21-month high."
+   },
+   {
+    "dir": "up",
+    "t": "Iran’s winter energy crisis",
+    "meta": "Up · minor · Dec 10 · in the AI forecast only",
+    "p": "Iran shut its government for a day to conserve heating gas, a sign of tight winter fuel supply in the region."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $3.27–$3.32. That is a defensible planning range for the next 16 weeks.",
+   "<b>The upside case:</b> the market signal’s $4.17. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan sits inside the range. Where in it does the plan want to be?",
+   "<b>What would settle the debate:</b> whether diesel margins hold up as crude falls. Futures for the period are about $3.19."
+  ],
+  "sources": [
+   [
+    "Energy Edge recap, Dec 11",
+    "https://buttondown.com/bertbeck/archive/energy-edge-after-market-recap-friday-december-11/"
+   ]
+  ]
+ },
+ "HRC=F|2026-12-13": {
+  "measure": "U.S. hot-rolled coil steel",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The price barely moved; the market signal and the AI fell; the news-enhanced math rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 1418.0,
+   "prevDate": "12/04",
+   "cur": 1419.0,
+   "curDate": "12/15"
+  },
+  "conviction": "low",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 1255.4037,
+    "cur": 1054.1383,
+    "say": "“The economic and market data point to about $1,054.”",
+    "why": "Cut its view 16.0%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 1405.9799,
+    "cur": 1411.8294,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $1,412.”",
+    "why": "Rose $5.85 (0.4%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 1425.0,
+    "cur": 1380.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $1,380.”",
+    "why": "Fell 3.2%. It sits $31.83 below the math (last week $19.02 above)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 1125.8748,
+    "cur": 1125.8748,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $1,126.”",
+    "why": "Unchanged. It sits inside the SignalRadar range."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be below today’s price ($1,419).",
+   "The news-enhanced math and the AI are the closest pair, within $31.83 of each other ($1,380–$1,412).",
+   "Acme’s plan sits inside the SignalRadar range."
+  ],
+  "split": [
+   "The market signal vs the news-enhanced math: a $358 gap, the widest at the table.",
+   "Direction this week: the news-enhanced math moved up; the market signal and the AI moved down."
+  ],
+  "events": [
+   {
+    "dir": "up",
+    "t": "Another Nucor increase",
+    "meta": "Up · moderate · Dec 7",
+    "p": "Nucor raised its hot-rolled price $20 to $1,365 a short ton. U.S. hot-rolled reached about $1,400."
+   },
+   {
+    "dir": "up",
+    "t": "Mill outages",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Planned mill maintenance from September to December cost over 1 million tons of hot-rolled output."
+   },
+   {
+    "dir": "dn",
+    "t": "Imports rising",
+    "meta": "Down · minor · Dec 7",
+    "p": "Annualized import licenses for hot-rolled sheet climbed to 8.3 million tons, up from 5 million early in 2026."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $1,380–$1,412. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s $1,054. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan sits inside the range. Where in it does the plan want to be?",
+   "<b>What would settle the debate:</b> whether mills keep pushing increases once the outages end and more imports arrive."
+  ],
+  "sources": [
+   [
+    "Kalkine, Dec 8",
+    "https://kalkine.co.uk/news/general-news/how-nucor-pushed-us-hot-rolled-coil-to-1365-a-ton-with-yet-another-20-hike"
+   ],
+   [
+    "GMK Center, Dec 8",
+    "https://gmk.center/en/news/nucor-raised-its-hot-rolled-coil-price-by-20-t-again/"
+   ]
+  ]
+ },
+ "ICSA|2026-12-13": {
+  "measure": "U.S. initial jobless claims",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Three forecasts sit on the council; the news-enhanced math sat out this week because the market signal has the better track record. Since 12/06 they moved closer together. The latest weekly count rose 6.6%; both SignalRadar forecasts rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Latest count",
+  "price": {
+   "prev": 181000.0,
+   "prevDate": "11/28",
+   "cur": 193000.0,
+   "curDate": "12/05"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 200202.3218,
+    "cur": 202727.146,
+    "say": "“The economic and market data point to about 202,727.”",
+    "why": "Rose 1.3% this week. Its track record has beaten the news-enhanced forecast for U.S. initial jobless claims, so this is the number on the card.",
+    "tag": "✓ Shown as Math (ML) on the card"
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "sat": true,
+    "say": "“Sitting this one out.”",
+    "why": "The market signal has had the better track record for U.S. initial jobless claims lately, so the news-enhanced forecast isn’t used on the card this week."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 198000.0,
+    "cur": 202000.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about 202,000.”",
+    "why": "Rose 2.0%. It sits 727 below the math (last week 2,202 below)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 210711.7812,
+    "cur": 210711.7812,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about 210,712.”",
+    "why": "Unchanged. It sits 7,985 above the highest SignalRadar forecast and 17,712 above the latest count."
+   }
+  ],
+  "agree": [
+   "Both SignalRadar forecasts expect the 16-week average to be above the latest count (193,000).",
+   "The market signal and the AI are the closest pair, within 727 of each other (202,000–202,727)."
+  ],
+  "split": [
+   "The AI vs Acme’s plan: a 8,712 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by 7,985 or more."
+  ],
+  "events": [
+   {
+    "dir": "up",
+    "t": "Claims rose after Thanksgiving",
+    "meta": "Up · minor · Dec 10 · Labor Department",
+    "p": "Initial claims rose 12,000 to 193,000 in the week to Dec 5, close to expectations. The four-week average fell to 191,750."
+   },
+   {
+    "dir": "up",
+    "t": "November payrolls fell 6,000",
+    "meta": "Up · moderate · Dec 4 · in our news scores",
+    "p": "A weak jobs report pointed to slower hiring, although layoffs remain rare."
+   },
+   {
+    "dir": "flat",
+    "t": "Cyberattacks on unemployment portals",
+    "meta": "Unclear · minor · in the AI forecast only",
+    "p": "Attacks on state unemployment systems could delay filings and distort the weekly count."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> 202,000–202,727. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is 7,985 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether claims stay below 200,000 through the holiday weeks, when seasonal adjustment is least reliable."
+  ],
+  "sources": [
+   [
+    "Labor Department, Dec 10",
+    "https://www.dol.gov/ui/data.pdf?release=20261210"
+   ],
+   [
+    "Investinglive, Dec 10",
+    "https://investinglive.com/news/us-initial-jobless-claims-shows-193k-vs-191k-expected/"
+   ]
+  ]
+ },
+ "KC=F|2026-12-13": {
+  "measure": "Arabica coffee",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Three forecasts sit on the council; the news-enhanced math sat out this week because the market signal has the better track record. Since 12/06 they spread further apart. The price rose 3.2%; both SignalRadar forecasts rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 271.95,
+   "prevDate": "12/04",
+   "cur": 280.7,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 285.6237,
+    "cur": 298.75,
+    "say": "“The economic and market data point to about $2.99.”",
+    "why": "Rose 4.6% this week. Its track record has beaten the news-enhanced forecast for arabica coffee, so this is the number on the card.",
+    "tag": "✓ Shown as Math (ML) on the card"
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "sat": true,
+    "say": "“Sitting this one out.”",
+    "why": "The market signal has had the better track record for arabica coffee lately, so the news-enhanced forecast isn’t used on the card this week."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 284.0,
+    "cur": 290.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $2.90.”",
+    "why": "Rose 2.1%. It sits $0.09 below the math (last week $0.02 below). Futures for the period are about $2.72."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 317.2482,
+    "cur": 317.2482,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $3.17.”",
+    "why": "Unchanged. It sits $0.18 above the highest SignalRadar forecast and $0.37 above today’s price."
+   }
+  ],
+  "agree": [
+   "Both SignalRadar forecasts expect the 16-week average to be above today’s price ($2.81).",
+   "The market signal and the AI are the closest pair, within $0.09 of each other ($2.90–$2.99)."
+  ],
+  "split": [
+   "The AI vs Acme’s plan: a $0.27 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $0.18 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Bigger harvests",
+    "meta": "Down · moderate · early Dec",
+    "p": "Arabica and robusta fell as harvests in Vietnam and Brazil expanded under good conditions."
+   },
+   {
+    "dir": "up",
+    "t": "Certified stocks drawing down",
+    "meta": "Up · minor · mid-week · in the AI forecast only",
+    "p": "Falling ICE-certified arabica inventories lifted prices mid-week."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $2.90–$2.99. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $0.18 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> the size of Brazil’s 2027 crop. Rains have been good so far."
+  ],
+  "sources": [
+   [
+    "AlphaMaven softs report, Dec 7",
+    "https://alpha-maven.com/news/managed-futures/softs-report-12072026"
+   ]
+  ]
+ },
+ "LIT-US|2026-12-13": {
+  "measure": "Lithium & battery tech ETF",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 3.3%; all three SignalRadar forecasts fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 55.74,
+   "prevDate": "12/04",
+   "cur": 53.89,
+   "curDate": "12/15"
+  },
+  "conviction": "low",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 56.7525,
+    "cur": 53.5566,
+    "say": "“The economic and market data point to about $53.56.”",
+    "why": "Cut its view 5.6%, using a different model from last week (elasticFull → lassoMid)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 53.1524,
+    "cur": 50.7747,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $50.77.”",
+    "why": "Fell $2.38 (4.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 54.0,
+    "cur": 52.5,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little low to me. I’m planning on about $52.50.”",
+    "why": "Fell 2.8%. It sits $1.73 above the math (last week $0.85 above)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 91.2115,
+    "cur": 91.2115,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $91.21.”",
+    "why": "Unchanged. It sits $37.65 above the highest SignalRadar forecast and $37.32 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be below today’s price ($53.89).",
+   "The market signal and the AI are the closest pair, within $1.06 of each other ($52.50–$53.56)."
+  ],
+  "split": [
+   "The news-enhanced math vs Acme’s plan: a $40.44 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $37.65 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "U.S. battery tariff probe",
+    "meta": "Down · moderate · Dec 11 · in the AI forecast",
+    "p": "Commerce disclosed a Section 232 national security investigation into imported batteries and storage systems, which could lead to tariffs."
+   },
+   {
+    "dir": "dn",
+    "t": "Lithium prices near their lows",
+    "meta": "Down · moderate · early Dec",
+    "p": "Battery-grade lithium carbonate in China sat near ¥86,000 a tonne, more than 50% below the 2026 peak."
+   },
+   {
+    "dir": "dn",
+    "t": "Broad sell-off",
+    "meta": "Down · moderate · Dec 10",
+    "p": "All 11 S&P 500 sectors fell on AI funding fears and rate-hike worries."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $50.77–$52.50. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $37.65 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> the Section 232 comment deadline (Jan 6) and any tariff signal."
+  ],
+  "sources": [
+   [
+    "Reuters via GV Wire, Dec 11",
+    "https://gvwire.com/2026/12/11/us-opens-tariff-probes-into-imported-batteries-storage-systems/"
+   ],
+   [
+    "CMC Markets",
+    "https://www.cmcmarkets.com/en-gb/opto/three-stocks-to-watch-after-the-lithium-reset"
+   ]
+  ]
+ },
+ "NG=F|2026-12-13": {
+  "measure": "Natural gas",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Three forecasts sit on the council; the news-enhanced math sat out this week because the market signal has the better track record. Since 12/06 they spread further apart. The price rose 7.5%; both SignalRadar forecasts rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 3.584,
+   "prevDate": "12/04",
+   "cur": 3.852,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 3.1444,
+    "cur": 3.9608,
+    "say": "“The economic and market data point to about $3.96.”",
+    "why": "Rose 26.0% this week. Its track record has beaten the news-enhanced forecast for natural gas, so this is the number on the card.",
+    "tag": "✓ Shown as Math (ML) on the card"
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "sat": true,
+    "say": "“Sitting this one out.”",
+    "why": "The market signal has had the better track record for natural gas lately, so the news-enhanced forecast isn’t used on the card this week."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 3.2,
+    "cur": 3.6,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks too high to me. I’m planning on about $3.60.”",
+    "why": "Rose 12.5%. It sits $0.36 below the math (last week $0.06 above). Futures for the period are about $3.17."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 1.2897,
+    "cur": 1.2897,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $1.29.”",
+    "why": "Unchanged. It sits $2.31 below the lowest SignalRadar forecast and $2.56 below today’s price."
+   }
+  ],
+  "agree": [
+   "The market signal and the AI are the closest pair, within $0.36 of each other ($3.60–$3.96)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $2.67 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $2.31 or more."
+  ],
+  "events": [
+   {
+    "dir": "up",
+    "t": "Record LNG export demand",
+    "meta": "Up · moderate · Dec 10–11 · in our news scores",
+    "p": "Near-record gas flows to LNG export plants lifted futures about 6% in a day. The January contract briefly topped $4.00 on Dec 11."
+   },
+   {
+    "dir": "dn",
+    "t": "Storage still above normal",
+    "meta": "Down · moderate · Dec 10",
+    "p": "Inventories fell only 23 Bcf to 3,811 Bcf, leaving stocks above the five-year range."
+   },
+   {
+    "dir": "up",
+    "t": "Tankers hit mines in Hormuz",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Iran reported tankers struck mines in the Strait of Hormuz, a risk to global LNG flows."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $3.60–$3.96. That is a wide band (9%); plan to the middle and stress-test the edges.",
+   "<b>Question for the team:</b> Acme’s plan is $2.31 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether winter weather and LNG demand hold futures near $4, or the storage surplus pulls them back toward the March contract (about $2.55)."
+  ],
+  "sources": [
+   [
+    "NGI, Dec 11",
+    "https://pro.edgex.exchange/en-US/news/article/natural-gas-futures-battle-for-4"
+   ],
+   [
+    "P&GJ, Dec 4",
+    "https://www.pgjonline.com/news/2026/december/2-us-natural-gas-futures-slide-on-near-record-output-mild-weather-and-ample-storage"
+   ]
+  ]
+ },
+ "RB=F|2026-12-13": {
+  "measure": "RBOB gasoline",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The price fell 6.2%; the market signal and the AI fell; the news-enhanced math rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 2.4644,
+   "prevDate": "12/04",
+   "cur": 2.3107,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 2.6317,
+    "cur": 2.5275,
+    "say": "“The economic and market data point to about $2.53.”",
+    "why": "Cut its view 4.0%, using a different model from last week (MLFull → lassoMid)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 2.8132,
+    "cur": 2.9366,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $2.94.”",
+    "why": "Rose $0.12 (4.4%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 2.7,
+    "cur": 2.6,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks too high to me. I’m planning on about $2.60.”",
+    "why": "Fell 3.7%. It sits $0.34 below the math (last week $0.11 below). Futures for the period are about $2.38."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 3.3741,
+    "cur": 3.3741,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $3.37.”",
+    "why": "Unchanged. It sits $0.44 above the highest SignalRadar forecast and $1.06 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($2.31).",
+   "The market signal and the AI are the closest pair, within $0.07 of each other ($2.53–$2.60)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $0.85 gap, the widest at the table.",
+   "Direction this week: the news-enhanced math moved up; the market signal and the AI moved down.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $0.44 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Iran de-escalation",
+    "meta": "Down · major · Dec 10–11 · after our news scoring ran",
+    "p": "RBOB fell 4.9% on the week to its lowest settle of the month as fears of renewed fighting eased."
+   },
+   {
+    "dir": "dn",
+    "t": "Pump prices still sliding",
+    "meta": "Down · moderate · Dec 14 · after this forecast ran",
+    "p": "The U.S. average for regular fell to $3.39, a 12th straight weekly drop."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $2.60–$2.94. That is a wide band (11%); plan to the middle and stress-test the edges.",
+   "<b>The downside case:</b> the market signal’s $2.53. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $0.44 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> how far the slide runs before the spring driving season. Futures for the period are about $2.38."
+  ],
+  "sources": [
+   [
+    "Energy Edge recap, Dec 11",
+    "https://buttondown.com/bertbeck/archive/energy-edge-after-market-recap-friday-december-11/"
+   ],
+   [
+    "US Gas Gauge, EIA Dec 14",
+    "https://usgasgauge.com/gas-prices/this-week"
+   ]
+  ]
+ },
+ "S&PCOMMODITY16|2026-12-13": {
+  "measure": "Dow Jones U.S. Basic Materials",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The index fell 6.0%; the market signal and the AI fell; the news-enhanced math barely moved; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Index",
+  "price": {
+   "prev": 719.12,
+   "prevDate": "12/04",
+   "cur": 676.12,
+   "curDate": "12/11"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 626.3632,
+    "cur": 598.2353,
+    "say": "“The economic and market data point to about $598.”",
+    "why": "Cut its view 4.5%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 750.8088,
+    "cur": 750.4613,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $750.”",
+    "why": "Barely moved from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 735.0,
+    "cur": 725.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $725.”",
+    "why": "Fell 1.4%. It sits $25.46 below the math (last week $15.81 below)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 748.2269,
+    "cur": 748.2269,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $748.”",
+    "why": "Unchanged. It sits inside the SignalRadar range."
+   }
+  ],
+  "agree": [
+   "The news-enhanced math and the AI are the closest pair, within $25.46 of each other ($725–$750).",
+   "Acme’s plan sits inside the SignalRadar range."
+  ],
+  "split": [
+   "The market signal vs the news-enhanced math: a $152 gap, the widest at the table."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Broad stock sell-off",
+    "meta": "Down · major · Dec 10",
+    "p": "All 11 S&P 500 sectors fell. The S&P dropped 2.9% on AI funding fears and rate-hike worries."
+   },
+   {
+    "dir": "dn",
+    "t": "Fed hike and a 21-month dollar high",
+    "meta": "Down · moderate · Dec 9–10 · in our news scores",
+    "p": "Higher rates and a stronger dollar weigh on materials earnings."
+   },
+   {
+    "dir": "up",
+    "t": "Dow Inc. cost cuts",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Dow said it is 85% through 4,500 planned job cuts, a potential support for earnings."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $725–$750. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s $598. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan sits inside the range. Where in it does the plan want to be?",
+   "<b>What would settle the debate:</b> whether the sell-off deepens into a correction. Materials stocks track the dollar and rates closely."
+  ],
+  "sources": [
+   [
+    "Investrade, Dec 10",
+    "https://investrade.com/market-review-december-10-2026/"
+   ],
+   [
+    "Kalkine, Dec 11",
+    "https://kalkine.ca/news/economic-news/what-is-driving-the-dollar-index-up-1-to-10575-after-the-fed-hike"
+   ]
+  ]
+ },
+ "SB=F|2026-12-13": {
+  "measure": "Raw sugar",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The price fell 3.5%; the market signal rose; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 18.08,
+   "prevDate": "12/04",
+   "cur": 17.45,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 17.8949,
+    "cur": 19.6411,
+    "say": "“The economic and market data point to about $0.1964.”",
+    "why": "Raised its view 9.8%, using a different model from last week (elasticShort → lassoMid)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 16.9052,
+    "cur": 16.7455,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $0.1675.”",
+    "why": "Fell $0.0016 (0.9%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 17.4,
+    "cur": 17.2,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little low to me. I’m planning on about $0.1720.”",
+    "why": "Fell 1.1%. It sits $0.0045 above the math (last week $0.0049 above). Futures for the period are about $0.1748."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 15.0411,
+    "cur": 15.0411,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $0.1504.”",
+    "why": "Unchanged. It sits $0.0170 below the lowest SignalRadar forecast and $0.0241 below today’s price."
+   }
+  ],
+  "agree": [
+   "The news-enhanced math and the AI are the closest pair, within $0.0045 of each other ($0.1675–$0.1720)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $0.0460 gap, the widest at the table.",
+   "Direction this week: the market signal moved up; the news-enhanced math and the AI moved down.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $0.0170 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Oil’s 7% weekly slide",
+    "meta": "Down · moderate · Dec 11",
+    "p": "Cheaper crude makes ethanol less attractive, pushing Brazilian mills to make more sugar."
+   },
+   {
+    "dir": "dn",
+    "t": "Fed hike and a stronger dollar",
+    "meta": "Down · moderate · Dec 9 · in our news scores",
+    "p": "A stronger dollar tends to weigh on dollar-priced softs."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $0.1675–$0.1720. That is a defensible planning range for the next 16 weeks.",
+   "<b>The upside case:</b> the market signal’s $0.1964. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $0.0170 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> Brazil’s next cane crop and India’s export policy."
+  ],
+  "sources": [
+   [
+    "Energy Edge recap, Dec 11",
+    "https://buttondown.com/bertbeck/archive/energy-edge-after-market-recap-friday-december-11/"
+   ]
+  ]
+ },
+ "SI=F|2026-12-13": {
+  "measure": "Silver",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The price fell 6.0%; the market signal rose; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 45.683,
+   "prevDate": "12/04",
+   "cur": 42.938,
+   "curDate": "12/15"
+  },
+  "conviction": "low",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 25.8324,
+    "cur": 43.0676,
+    "say": "“The economic and market data point to about $43.07.”",
+    "why": "Raised its view 66.7%, using a different model from last week (ridgeMid → elasticFull)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 66.3065,
+    "cur": 57.1161,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $57.12.”",
+    "why": "Fell $9.19 (13.9%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 54.0,
+    "cur": 50.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks too high to me. I’m planning on about $50.00.”",
+    "why": "Fell 7.4%. It sits $7.12 below the math (last week $12.31 below). Futures for the period are about $43.67."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 65.1304,
+    "cur": 65.1304,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $65.13.”",
+    "why": "Unchanged. It sits $8.01 above the highest SignalRadar forecast and $22.19 above today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($42.94).",
+   "The market signal and the AI are the closest pair, within $6.93 of each other ($43.07–$50.00)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a $22.06 gap, the widest at the table.",
+   "Direction this week: the market signal moved up; the news-enhanced math and the AI moved down.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by $8.01 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Hawkish Fed",
+    "meta": "Down · major · Dec 9–11 · in our news scores",
+    "p": "Silver fell 5.3% on the week to $43.84, more than gold, as the Fed signaled more hikes."
+   },
+   {
+    "dir": "up",
+    "t": "India import licenses",
+    "meta": "Up · moderate · in the AI forecast only",
+    "p": "India approved licenses to import 209 million ounces over six months, drawing down COMEX stocks."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $50.00–$57.12. That is a wide band (12%); plan to the middle and stress-test the edges.",
+   "<b>The downside case:</b> the market signal’s $43.07. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $8.01 above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> whether India’s buying drains COMEX inventories faster than higher rates weigh on prices."
+  ],
+  "sources": [
+   [
+    "Bullion Trading weekly recap",
+    "https://bulliontradingllc.com/news/week/2026-12-11/"
+   ],
+   [
+    "Kitco, Dec 10",
+    "https://www.kitco.com/news/article/2026-12-10/gold-falls-below-3800-silver-tumbles-fed-signals-more-rate-hikes-kitco-am"
+   ]
+  ]
+ },
+ "T5YIE|2026-12-13": {
+  "measure": "5-year breakeven inflation",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they moved closer together. The rate fell 4.2%; all three SignalRadar forecasts fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Rate",
+  "price": {
+   "prev": 2.12,
+   "prevDate": "12/04",
+   "cur": 2.03,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 3.0014,
+    "cur": 1.9707,
+    "say": "“The economic and market data point to about 1.97%.”",
+    "why": "Cut its view 34.3%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 2.3384,
+    "cur": 2.3037,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about 2.30%.”",
+    "why": "Fell 0.03% (1.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 2.34,
+    "cur": 2.28,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about 2.28%.”",
+    "why": "Fell 2.6%. It sits 0.02% below the math (last week level with it)."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 2.9337,
+    "cur": 2.9337,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about 2.93%.”",
+    "why": "Unchanged. It sits 0.63% above the highest SignalRadar forecast and 0.90% above today’s rate."
+   }
+  ],
+  "agree": [
+   "The news-enhanced math and the AI are the closest pair, within 0.02% of each other (2.28%–2.30%)."
+  ],
+  "split": [
+   "The market signal vs Acme’s plan: a 0.96% gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, above every SignalRadar view by 0.63% or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Hawkish Fed hike",
+    "meta": "Down · moderate · Dec 9 · in our news scores",
+    "p": "The Fed raised rates and signaled more in 2027. Tighter policy tends to lower expected inflation."
+   },
+   {
+    "dir": "flat",
+    "t": "CPI held at 3.7%",
+    "meta": "Mixed · moderate · Dec 10",
+    "p": "Headline prices fell 0.1% in November on cheaper gasoline, but core inflation rose to 2.9%."
+   },
+   {
+    "dir": "dn",
+    "t": "Oil’s 7% weekly drop",
+    "meta": "Down · moderate · Dec 11",
+    "p": "Cheaper energy pulls near-term inflation expectations lower."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> 2.28%–2.30%. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s 1.97%. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is 0.63% above every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> December CPI on Jan 13 and the Fed’s Jan 27 decision."
+  ],
+  "sources": [
+   [
+    "StockAnalysis, CPI Dec 10",
+    "https://stockanalysis.com/news/cpi-inflation-november-2026/"
+   ],
+   [
+    "Greenleaf Trust, Dec 10",
+    "https://greenleaftrust.com/news/november-cpi-cheaper-gas-provides-some-relief/"
+   ]
+  ]
+ },
+ "ZC=F|2026-12-13": {
+  "measure": "Corn",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they stayed about as far apart. The price barely moved; the market signal barely moved; the news-enhanced math and the AI fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 444.5,
+   "prevDate": "12/04",
+   "cur": 443.75,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 441.5832,
+    "cur": 441.3359,
+    "say": "“The economic and market data point to about $4.41.”",
+    "why": "Barely moved, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 473.5725,
+    "cur": 471.042,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $4.71.”",
+    "why": "Fell $0.03 (0.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 471.0,
+    "cur": 467.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $4.67.”",
+    "why": "Fell 0.8%. It sits $0.04 below the math (last week $0.03 below). Futures for the period are about $4.45."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 410.8583,
+    "cur": 410.8583,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $4.11.”",
+    "why": "Unchanged. It sits $0.30 below the lowest SignalRadar forecast and $0.33 below today’s price."
+   }
+  ],
+  "agree": [
+   "The news-enhanced math and the AI are the closest pair, within $0.04 of each other ($4.67–$4.71)."
+  ],
+  "split": [
+   "The news-enhanced math vs Acme’s plan: a $0.60 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $0.30 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "USDA cut corn exports",
+    "meta": "Down · major · Dec 10 · WASDE",
+    "p": "USDA lowered U.S. corn exports by 100 million bushels, raising ending stocks. March corn fell to its lowest close since June."
+   },
+   {
+    "dir": "dn",
+    "t": "Slow export sales",
+    "meta": "Down · minor · Dec 11",
+    "p": "Corn slipped again on Friday on sluggish export sales and a stronger dollar."
+   },
+   {
+    "dir": "up",
+    "t": "Fertilizer price-fixing suit",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Missouri sued fertilizer producers over alleged price-fixing, a reminder that farm input costs are high."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $4.67–$4.71. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s $4.41. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $0.30 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> South American weather. A dry Brazilian second crop could still lift prices early in 2027."
+  ],
+  "sources": [
+   [
+    "Farm Futures, Dec 10",
+    "https://farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports"
+   ],
+   [
+    "AgWeb, WASDE",
+    "https://www.agweb.com/news/usda-surprises-trade-hiking-corn-carryout-slashing-cotton-supplies"
+   ]
+  ]
+ },
+ "ZS=F|2026-12-13": {
+  "measure": "Soybeans",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they spread further apart. The price fell 1.4%; the market signal fell; the news-enhanced math and the AI rose; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 1258.0,
+   "prevDate": "12/04",
+   "cur": 1240.5,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 1253.7799,
+    "cur": 1241.0032,
+    "say": "“The economic and market data point to about $12.41.”",
+    "why": "Cut its view 1.0%, using a different model from last week (elasticFull → MLFull)."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 1286.6365,
+    "cur": 1292.6827,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $12.93.”",
+    "why": "Rose $0.06 (0.5%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 1275.0,
+    "cur": 1280.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $12.80.”",
+    "why": "Rose 0.4%. It sits $0.13 below the math (last week $0.12 below). Futures for the period are about $12.63."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 1027.3838,
+    "cur": 1027.3838,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $10.27.”",
+    "why": "Unchanged. It sits $2.14 below the lowest SignalRadar forecast and $2.13 below today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($12.40).",
+   "The news-enhanced math and the AI are the closest pair, within $0.13 of each other ($12.80–$12.93)."
+  ],
+  "split": [
+   "The news-enhanced math vs Acme’s plan: a $2.65 gap, the widest at the table.",
+   "Direction this week: the news-enhanced math and the AI moved up; the market signal moved down.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $2.14 or more."
+  ],
+  "events": [
+   {
+    "dir": "flat",
+    "t": "WASDE neutral for soybeans",
+    "meta": "Neutral · moderate · Dec 10",
+    "p": "USDA raised soybean exports 20 million bushels. Beans rallied near seven-week highs, then faded to $12.72."
+   },
+   {
+    "dir": "dn",
+    "t": "Falling energy prices",
+    "meta": "Down · moderate · Dec 11",
+    "p": "Soybeans weakened on Friday as crude fell, which cuts into demand for soybean oil as biofuel."
+   },
+   {
+    "dir": "up",
+    "t": "El Niño weather risk",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Record global temperatures raise the risk of extreme weather for crops."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $12.80–$12.93. That is a defensible planning range for the next 16 weeks.",
+   "<b>Question for the team:</b> Acme’s plan is $2.14 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> the size of Brazil’s harvest and the pace of Chinese buying."
+  ],
+  "sources": [
+   [
+    "Farm Futures, Dec 10",
+    "https://farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports"
+   ],
+   [
+    "UkrAgroConsult, Dec 11",
+    "https://ukragroconsult.com/en/news/wheat-corn-and-soybeans-fell-in-chicago-on-friday-2/"
+   ]
+  ]
+ },
+ "ZW=F|2026-12-13": {
+  "measure": "Wheat",
+  "prior": "2026-12-06",
+  "windows": [
+   "Forecast of 12/06: 16-week average for 12/06 – 03/28",
+   "Forecast of 12/13: 16-week average for 12/13 – 04/04"
+  ],
+  "lede": "Four forecasts sit on the council. Since 12/06 they stayed about as far apart. The price rose 0.9%; all three SignalRadar forecasts fell; Acme’s plan stayed where it was. The disagreement is the useful part: it shows where the risk in your number sits.",
+  "priceLabel": "Price",
+  "price": {
+   "prev": 557.5,
+   "prevDate": "12/04",
+   "cur": 562.75,
+   "curDate": "12/15"
+  },
+  "conviction": "med",
+  "voices": [
+   {
+    "id": "mkt",
+    "name": "Market signal",
+    "role": "Math (ML) · economic and market data",
+    "color": "#5B6F8A",
+    "prev": 575.6931,
+    "cur": 568.9731,
+    "say": "“The economic and market data point to about $5.69.”",
+    "why": "Cut its view 1.2%, using the same model as last week."
+   },
+   {
+    "id": "news",
+    "name": "News-enhanced",
+    "role": "Math (ML) · scored news history",
+    "color": "#B5781C",
+    "prev": 616.3025,
+    "cur": 612.6949,
+    "tag": "✓ Shown as Math (ML) on the card",
+    "say": "“Scored news history and market data support about $6.13.”",
+    "why": "Fell $0.04 (0.6%) from last week’s forecast."
+   },
+   {
+    "id": "ai",
+    "name": "AI-enhanced",
+    "role": "Weighs both, plus live news, futures and betting markets",
+    "color": "#3f7b4a",
+    "prev": 610.0,
+    "cur": 600.0,
+    "ai": true,
+    "tag": "✓ Headline forecast on the card",
+    "say": "“The math looks a little high to me. I’m planning on about $6.00.”",
+    "why": "Fell 1.6%. It sits $0.13 below the math (last week $0.06 below). Futures for the period are about $5.61."
+   },
+   {
+    "id": "cust",
+    "name": "Acme plan",
+    "role": "Your own forecast",
+    "color": "#7A4E8C",
+    "prev": 525.778,
+    "cur": 525.778,
+    "fromChannel": "CustomerForecast",
+    "say": "“Our plan assumes about $5.26.”",
+    "why": "Unchanged. It sits $0.43 below the lowest SignalRadar forecast and $0.37 below today’s price."
+   }
+  ],
+  "agree": [
+   "All three SignalRadar forecasts expect the 16-week average to be above today’s price ($5.63).",
+   "The news-enhanced math and the AI are the closest pair, within $0.13 of each other ($6.00–$6.13)."
+  ],
+  "split": [
+   "The news-enhanced math vs Acme’s plan: a $0.87 gap, the widest at the table.",
+   "Acme vs everyone: the plan is the outlier, below every SignalRadar view by $0.43 or more."
+  ],
+  "events": [
+   {
+    "dir": "dn",
+    "t": "Fund selling and a stronger dollar",
+    "meta": "Down · moderate · Dec 11",
+    "p": "Chicago wheat fell about 6 cents on Friday and Kansas City wheat lost 12 cents."
+   },
+   {
+    "dir": "flat",
+    "t": "WASDE neutral for wheat",
+    "meta": "Neutral · minor · Dec 10",
+    "p": "USDA’s December numbers left the U.S. wheat balance largely unchanged."
+   },
+   {
+    "dir": "up",
+    "t": "Fertilizer price-fixing suit",
+    "meta": "Up · minor · in the AI forecast only",
+    "p": "Missouri sued fertilizer producers over alleged price-fixing, raising cost concerns for growers."
+   }
+  ],
+  "exec": [
+   "<b>Where the strongest voices meet:</b> $6.00–$6.13. That is a defensible planning range for the next 16 weeks.",
+   "<b>The downside case:</b> the market signal’s $5.69. Unlikely to be the answer, but it is the scenario to stress-test.",
+   "<b>Question for the team:</b> Acme’s plan is $0.43 below every SignalRadar view. Is that gap deliberate?",
+   "<b>What would settle the debate:</b> the dollar. A stronger dollar makes U.S. wheat harder to sell abroad."
+  ],
+  "sources": [
+   [
+    "UkrAgroConsult, Dec 11",
+    "https://ukragroconsult.com/en/news/wheat-corn-and-soybeans-fell-in-chicago-on-friday-2/"
+   ],
+   [
+    "DTN, WASDE Dec 10",
+    "https://www.dtnpf.com/agriculture/web/Ag/crops/article/2026/12/10/usda-releases-december-crop-wasde"
+   ]
+  ]
+ }
+};
+  for (var k in D) if (!window.SR_WHATS_CHANGED[k]) window.SR_WHATS_CHANGED[k]=D[k]; })();
+
+
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fmt(v, code){
+    if(!isFinite(v)) return String(v);
+    if(code==='SB=F') return '$'+(v/100).toFixed(4);
+    if(code==='DX-Y.NYB') return v.toFixed(2);
+    return (typeof fmtPriceByCode==='function') ? fmtPriceByCode(v, code) : String(v);
+  }
+  function mmdd(d){ var m=String(d||'').match(/^\d{4}-(\d\d)-(\d\d)/); return m ? (m[1]+'/'+m[2]) : String(d||''); }
+  function chg(a, b, code){
+    var d=b-a; if(Math.abs(d)<=Math.abs(a)*0.0005) return '<span class="v26-wc-flat">unchanged</span>';
+    var p=a ? d/a*100 : 0, s=d>0?'+':'−', ad=fmt(Math.abs(d),code);
+    if(!/[1-9]/.test(ad)) return '<span class="'+(d>0?'v26-wc-up':'v26-wc-dn')+'">'+s+Math.abs(p).toFixed(1)+'%</span>';
+    return '<span class="'+(d>0?'v26-wc-up':'v26-wc-dn')+'">'+s+ad+' ('+s+Math.abs(p).toFixed(1)+'%)</span>';
+  }
+  function keyFor(ch){ return String(ch.DT_CODE||ch.dt_code||'').toUpperCase()+'|'+String(ch.forecast_date||ch.ForecastPeriod||'').slice(0,10); }
+
+  var orig = window.applyAiEnhanced;
+  window.applyAiEnhanced = function(ch){
+    if (typeof orig === 'function') orig(ch);
+    ch = ch || (window.SIGNALRADAR && window.SIGNALRADAR.channel) || {};
+    var btn = document.getElementById('wcLinkBtn'); if(!btn) return;
+    var wc = window.SR_WHATS_CHANGED && window.SR_WHATS_CHANGED[keyFor(ch)];
+    window.__wc = wc ? {wc:wc, ch:ch, code:String(ch.DT_CODE||ch.dt_code||'').toUpperCase()} : null;
+    if (wc){ btn.textContent = 'What\u2019s changed from the ' + mmdd(wc.prior) + ' forecast \u203A'; btn.style.display=''; }
+    else { btn.style.display='none'; }
+  };
+
+  function spreadSvg(wc, code, W){
+    var H=140, pl=16, pr=16, vals=[wc.price.cur, wc.price.prev];
+    wc.voices.forEach(function(v){ if(!v.sat) vals.push(v.cur, v.prev); });
+    var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+    function X(v){ return pl+(v-lo)/(hi-lo)*(W-pl-pr); }
+    var axisY=76, g='';
+    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+axisY+'" y2="'+axisY+'" stroke="#e2d6bf" stroke-width="2"/>';
+    var px=X(wc.price.cur);
+    g+='<line x1="'+px+'" x2="'+px+'" y1="'+(axisY-9)+'" y2="'+(axisY+9)+'" stroke="#8a7f6b" stroke-width="1.5" stroke-dasharray="2 2"/>';
+    var ptxt=(wc.priceLabel||'Price')+' '+fmt(wc.price.cur,code)+' ('+wc.price.curDate+')', pw=ptxt.length*5.6;
+    var pa=px-pw/2<4?'start':(px+pw/2>W-4?'end':'middle');
+    g+='<text x="'+px+'" y="'+(axisY+40)+'" text-anchor="'+pa+'" font-size="10.5" fill="#8a7f6b">'+esc(ptxt)+'</text>';
+    var sorted=wc.voices.filter(function(v){return !v.sat;}).sort(function(a,b){return a.cur-b.cur;});
+    var placed=[];
+    sorted.forEach(function(v,i){
+      var x0=X(v.prev), x1=X(v.cur);
+      if(Math.abs(x1-x0)>3){
+        g+='<line x1="'+x0+'" x2="'+x1+'" y1="'+axisY+'" y2="'+axisY+'" stroke="'+v.color+'" stroke-width="2" opacity=".35"/>';
+        g+='<circle cx="'+x0+'" cy="'+axisY+'" r="4.5" fill="#fff" stroke="'+v.color+'" stroke-width="1.5" opacity=".7"><title>'+esc(v.name)+', '+esc(mmdd(wc.prior))+': '+esc(fmt(v.prev,code))+'</title></circle>';
+      }
+      g+='<circle cx="'+x1+'" cy="'+axisY+'" r="7" fill="'+v.color+'"><title>'+esc(v.name)+': '+esc(fmt(v.cur,code))+'</title></circle>';
+      var txt=v.name+' '+fmt(v.cur,code), tw=txt.length*6.6+10;
+      var anchor=x1-tw/2<4?'start':(x1+tw/2>W-4?'end':'middle');
+      var l0=anchor==='start'?x1:(anchor==='end'?x1-tw:x1-tw/2), l1=l0+tw;
+      var rows=[axisY-17, axisY+22, axisY-31, axisY-45], ly=rows[3];
+      for(var r=0;r<rows.length;r++){
+        var hit=placed.some(function(b){ return b.y===rows[r] && !(l1<b.a || l0>b.b); });
+        if(!hit){ ly=rows[r]; break; }
+      }
+      placed.push({y:ly,a:l0,b:l1});
+      g+='<text x="'+x1+'" y="'+ly+'" text-anchor="'+anchor+'" font-size="11" font-weight="700" fill="'+v.color+'">'+esc(txt)+'</text>';
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Where the four forecasts sit">'+g+'</svg>';
+  }
+
+  function build(){
+    var ov=document.createElement('div'); ov.className='v26-modal-ov'; ov.id='v26WcModalOv';
+    ov.innerHTML='<div class="v26-modal" role="dialog" aria-modal="true" aria-labelledby="v26WcTitle">'+
+      '<div class="v26-modal-hd"><h3 id="v26WcTitle"></h3><button type="button" class="v26-modal-x" id="v26WcClose" aria-label="Close">&times;</button></div>'+
+      '<div class="v26-modal-bd" id="v26WcBody"></div></div>';
+    document.body.appendChild(ov);
+    function close(){ ov.classList.remove('open'); }
+    ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+    ov.querySelector('#v26WcClose').addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+    return ov;
+  }
+
+  window.openWhatChanged = function(){
+    var st=window.__wc; if(!st) return;
+    var wc=st.wc, code=st.code, ch=st.ch||{};
+    wc.voices.forEach(function(v){ if(v.fromChannel && isFinite(parseFloat(ch[v.fromChannel]))) v.cur=parseFloat(ch[v.fromChannel]); });
+    var ov=document.getElementById('v26WcModalOv') || build();
+    document.getElementById('v26WcTitle').innerHTML = 'What\u2019s changed from the '+esc(mmdd(wc.prior))+' forecast &mdash; '+esc(wc.measure);
+    var cmap={low:['LOW CONVICTION','#8a7f6b','#efe9dd'],med:['MEDIUM CONVICTION','#9a6a12','#f6ecd8'],medium:['MEDIUM CONVICTION','#9a6a12','#f6ecd8'],high:['HIGH CONVICTION','#3f7b4a','#e2efe0']};
+    var cv=cmap[String(wc.conviction||'').toLowerCase()];
+    var h='';
+    h+='<div class="v26-wc-wins">'+wc.windows.map(esc).join('<br>')+'</div>';
+    h+='<p class="v26-lede">'+esc(wc.lede)+'</p>';
+    h+='<div class="v26-sec-h">Council of forecasts</div>';
+    h+='<div class="v26-wc-spread" id="v26WcSpread"></div>';
+    h+='<div class="v26-wc-spread-cap">Filled dots: forecasts of '+esc(mmdd(ch.forecast_date||ch.ForecastPeriod))+'. Hollow dots: where each stood on '+esc(mmdd(wc.prior))+'. '+esc(wc.priceLabel||'Price')+' at each forecast: '+esc(fmt(wc.price.prev,code))+' ('+esc(wc.price.prevDate)+') &rarr; '+esc(fmt(wc.price.cur,code))+' ('+esc(wc.price.curDate)+'), '+chg(wc.price.prev,wc.price.cur,code)+'.</div>';
+    h+='<div class="v26-wc-seats">'+wc.voices.map(function(v){
+      if(v.sat) return '<div class="v26-wc-seat sat" style="--vc:'+v.color+'">'+
+        '<div class="v26-wc-who"><span class="v26-wc-name">'+esc(v.name)+'</span></div>'+
+        '<div class="v26-wc-role">'+esc(v.role)+'</div>'+
+        '<div class="v26-wc-num v26-wc-out">Sat out this week</div>'+
+        '<p class="v26-wc-say">'+esc(v.say)+'</p>'+
+        '<p class="v26-wc-why">'+esc(v.why)+'</p>'+
+      '</div>';
+      return '<div class="v26-wc-seat'+(v.ai?' ai':'')+'" style="--vc:'+v.color+'">'+
+        '<div class="v26-wc-who"><span class="v26-wc-name">'+esc(v.name)+'</span></div>'+
+        '<div class="v26-wc-role">'+esc(v.role)+'</div>'+
+        '<div class="v26-wc-num">'+esc(fmt(v.cur,code))+'</div>'+
+        '<div class="v26-wc-was">'+esc(mmdd(wc.prior))+' forecast: '+esc(fmt(v.prev,code))+' · Change: '+chg(v.prev,v.cur,code)+'</div>'+
+        '<p class="v26-wc-say">'+esc(v.say)+'</p>'+
+        '<p class="v26-wc-why">'+esc(v.why)+'</p>'+
+        (v.tag?'<span class="v26-wc-tag">'+esc(v.tag)+'</span>':'')+
+      '</div>';
+    }).join('')+'</div>';
+    if(cv) h+='<span class="v26-conv" style="color:'+cv[1]+';background:'+cv[2]+'">'+cv[0]+'</span>';
+    h+='<div class="v26-sec-h">Where they agree</div><ul class="v26-wc-pts">'+wc.agree.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+    h+='<div class="v26-sec-h">Where they split</div><ul class="v26-wc-pts">'+wc.split.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+    h+='<div class="v26-sec-h">What happened this week</div>';
+    h+=wc.events.map(function(e){ return '<div class="v26-wc-ev '+(e.dir==='up'?'up':(e.dir==='dn'?'dn':''))+'"><b>'+esc(e.t)+'</b><small>'+esc(e.meta)+'</small><br>'+esc(e.p)+'</div>'; }).join('');
+    h+='<div class="v26-sec-h">For the exec team</div><div class="v26-wc-exec"><ul class="v26-wc-pts">'+wc.exec.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+    if(wc.sources&&wc.sources.length) h+='<div class="v26-wc-src">Sources: '+wc.sources.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';}).join(' · ')+'</div>';
+    document.getElementById('v26WcBody').innerHTML=h;
+    ov.classList.add('open');
+    var box=document.getElementById('v26WcSpread');
+    box.innerHTML=spreadSvg(wc, code, Math.max(320, box.clientWidth||560));
+  };
 })();
 </script>
 </body>
